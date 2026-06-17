@@ -1,0 +1,816 @@
+/* Typing Speed Test CSS Design System & Themes */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* ==========================================
+   1. Theme Variables
+   ========================================== */
+
+/* Theme: Dark Carbon (Default) */
+.theme-carbon {
+  --bg: #1e1e24;
+  --surface: #25252b;
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --accent: #e5b83b;
+  --accent-rgb: 229, 184, 59;
+  --text: #e2e2e7;
+  --text-muted: #62626e;
+  --text-correct: #d1d1d6;
+  --text-incorrect: #ca4754;
+  --error-bg: rgba(202, 71, 84, 0.15);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Theme: Cyberpunk */
+.theme-cyberpunk {
+  --bg: #140d21;
+  --surface: #1d1232;
+  --surface-border: rgba(0, 243, 255, 0.15);
+  --accent: #00f3ff;
+  --accent-rgb: 0, 243, 255;
+  --text: #ff007f;
+  --text-muted: #5e488a;
+  --text-correct: #ffffff;
+  --text-incorrect: #ff0055;
+  --error-bg: rgba(255, 0, 85, 0.2);
+  --shadow-color: rgba(0, 243, 255, 0.1);
+}
+
+/* Theme: Forest Glow */
+.theme-forest {
+  --bg: #0f1c16;
+  --surface: #162a21;
+  --surface-border: rgba(46, 213, 115, 0.08);
+  --accent: #2ed573;
+  --accent-rgb: 46, 213, 115;
+  --text: #f1f2f6;
+  --text-muted: #486358;
+  --text-correct: #f1f2f6;
+  --text-incorrect: #ff4757;
+  --error-bg: rgba(255, 71, 87, 0.15);
+  --shadow-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Theme: Ocean Deep */
+.theme-ocean {
+  --bg: #0b132b;
+  --surface: #1c2541;
+  --surface-border: rgba(91, 192, 190, 0.15);
+  --accent: #5bc0be;
+  --accent-rgb: 91, 192, 190;
+  --text: #ffffff;
+  --text-muted: #415a77;
+  --text-correct: #e0e1dd;
+  --text-incorrect: #e63946;
+  --error-bg: rgba(230, 57, 70, 0.2);
+  --shadow-color: rgba(91, 192, 190, 0.08);
+}
+
+/* Theme: Solarized Light */
+.theme-solarized {
+  --bg: #fdf6e3;
+  --surface: #eee8d5;
+  --surface-border: rgba(0, 43, 54, 0.1);
+  --accent: #b58900;
+  --accent-rgb: 181, 137, 0;
+  --text: #002b36;
+  --text-muted: #93a1a1;
+  --text-correct: #586e75;
+  --text-incorrect: #dc322f;
+  --error-bg: rgba(220, 50, 47, 0.15);
+  --shadow-color: rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================
+   2. Reset & Core Styling
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  padding: 2rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--accent-rgb), 0.3);
+}
+
+/* ==========================================
+   3. Layout & Header
+   ========================================== */
+.container {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  background: linear-gradient(135deg, var(--accent), rgba(var(--accent-rgb), 0.6));
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb), 0.3);
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-icon {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  color: var(--text-muted);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-icon:hover, .btn-icon.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.2);
+  transform: translateY(-2px);
+}
+
+/* ==========================================
+   4. Menu / Controls Configuration
+   ========================================== */
+.config-panel {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 8px 32px var(--shadow-color);
+  backdrop-filter: blur(8px);
+}
+
+.config-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.config-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.config-options {
+  display: flex;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 0.25rem;
+  border: 1px solid var(--surface-border);
+}
+
+.config-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.config-btn:hover {
+  color: var(--text);
+}
+
+.config-btn.active {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.25);
+}
+
+/* ==========================================
+   5. Testing Dashboard
+   ========================================== */
+.test-panel {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-shadow: 0 16px 48px var(--shadow-color);
+  backdrop-filter: blur(12px);
+  min-height: 280px;
+}
+
+.live-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-pill {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.06);
+  padding: 0.4rem 1rem;
+  border-radius: 30px;
+  border: 1px solid rgba(var(--accent-rgb), 0.15);
+}
+
+.stat-pill .value {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-pill .unit {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.time-indicator {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.25);
+}
+
+.hidden-input {
+  position: absolute;
+  opacity: 0;
+  z-index: -10;
+  pointer-events: none;
+}
+
+/* Typing Words Wrapper */
+.words-container {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  line-height: 2.4rem;
+  height: 120px;
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+  word-break: break-word;
+}
+
+.words-wrapper {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  transition: transform 0.25s ease;
+}
+
+.word {
+  position: relative;
+  display: inline-flex;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.word.active {
+  /* color: var(--text); */
+}
+
+.word.error {
+  border-bottom-color: var(--text-incorrect);
+}
+
+.char {
+  position: relative;
+  color: var(--text-muted);
+  transition: color 0.12s ease, background 0.12s ease;
+}
+
+.char.correct {
+  color: var(--text-correct);
+}
+
+.char.incorrect {
+  color: var(--text-incorrect);
+  background: var(--error-bg);
+  border-radius: 2px;
+}
+
+.char.extra {
+  color: var(--text-incorrect);
+  opacity: 0.8;
+}
+
+/* Smooth Caret */
+.caret {
+  position: absolute;
+  width: 2.5px;
+  height: 1.6rem;
+  background-color: var(--accent);
+  border-radius: 2px;
+  z-index: 10;
+  box-shadow: 0 0 8px var(--accent);
+  transition: left 0.08s ease, top 0.12s ease;
+  top: 0;
+  left: 0;
+}
+
+.caret.blink {
+  animation: caretBlink 1s infinite alternate;
+}
+
+@keyframes caretBlink {
+  0%, 35% {
+    opacity: 1;
+  }
+  65%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Focus Blur Overlay */
+.focus-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(var(--bg-rgb, 30, 30, 36), 0.75);
+  backdrop-filter: blur(6px);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.test-panel:not(.focused) .focus-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.focus-message {
+  font-size: 1.25rem;
+  color: var(--accent);
+  font-weight: 600;
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.98); opacity: 0.8; }
+  100% { transform: scale(1.02); opacity: 1; }
+}
+
+.restart-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.key-badge {
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================
+   6. Custom Text Input Dialog
+   ========================================== */
+.custom-text-dialog {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 24px 72px var(--shadow-color);
+  padding: 2rem;
+  border-radius: 20px;
+  z-index: 100;
+  width: 90%;
+  max-width: 500px;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: dialogOpen 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dialogOpen {
+  from { transform: translate(-50%, -45%) scale(0.95); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.dialog-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+}
+
+.custom-textarea {
+  width: 100%;
+  height: 150px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--surface-border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: none;
+  outline: none;
+}
+
+.custom-textarea:focus {
+  border-color: var(--accent);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--surface-border);
+}
+
+.btn-secondary:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ==========================================
+   7. Analytics / Results Panel
+   ========================================== */
+.results-panel {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 24px;
+  padding: 2.5rem;
+  flex-direction: column;
+  gap: 2.5rem;
+  box-shadow: 0 16px 48px var(--shadow-color);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+}
+
+.result-card {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+.result-card.highlight::before {
+  background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0.3));
+  opacity: 1;
+}
+
+.result-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.result-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-value.large {
+  font-size: 2.75rem;
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.2);
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--surface-border);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.results-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* ==========================================
+   8. History Sidebar Panel
+   ========================================== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -380px;
+  width: 380px;
+  height: 100%;
+  background: var(--surface);
+  border-left: 1px solid var(--surface-border);
+  box-shadow: -12px 0 48px var(--shadow-color);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  padding: 2rem;
+  backdrop-filter: blur(16px);
+}
+
+.sidebar.open {
+  right: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.sidebar-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.sidebar-close:hover {
+  color: var(--text);
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.history-item {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--surface-border);
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.history-mode {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.history-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.history-metrics {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.history-wpm {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.history-acc {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.empty-history {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--text-muted);
+  gap: 0.5rem;
+}
+
+/* ==========================================
+   9. Footer
+   ========================================== */
+footer {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 3rem;
+  border-top: 1px solid var(--surface-border);
+  padding-top: 1.5rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================
+   10. Responsiveness Adjustments
+   ========================================== */
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+  
+  .container {
+    gap: 1.5rem;
+  }
+  
+  .config-panel {
+    justify-content: center;
+    padding: 1rem;
+  }
+  
+  .test-panel {
+    padding: 1.5rem;
+    min-height: 240px;
+  }
+  
+  .words-container {
+    font-size: 1.25rem;
+    line-height: 2rem;
+    height: 100px;
+  }
+
+  .results-panel {
+    padding: 1.5rem;
+  }
+  
+  .results-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sidebar {
+    width: 100%;
+    right: -100%;
+  }
+}

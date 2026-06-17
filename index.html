@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-carbon">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashType | Premium Typing Speed Test</title>
+  <meta name="description" content="A minimalist, premium typing speed test app featuring custom themes, mechanical typing sound effects, and detailed post-test analytics graphs.">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Chart.js for beautiful analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="theme-carbon">
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <a href="#" class="logo" id="logo-refresh">
+        <div class="logo-icon">
+          <i data-lucide="keyboard" style="width: 18px; height: 18px;"></i>
+        </div>
+        <span>FlashType</span>
+      </a>
+      
+      <div class="nav-controls">
+        <!-- Mechanical Keyboard Click Toggle -->
+        <button class="btn-icon active" id="btn-sound" title="Toggle Mechanical Keyboard Sounds">
+          <i data-lucide="volume-2" style="width: 20px; height: 20px;"></i>
+        </button>
+        
+        <!-- Theme Selector Toggle -->
+        <button class="btn-icon" id="btn-theme" title="Select Theme">
+          <i data-lucide="palette" style="width: 20px; height: 20px;"></i>
+        </button>
+        
+        <!-- History / Scoreboard Toggle -->
+        <button class="btn-icon" id="btn-history" title="View Typing History">
+          <i data-lucide="history" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Test Configuration Panel -->
+    <div class="config-panel">
+      <!-- Mode Selection -->
+      <div class="config-group">
+        <span class="config-label">mode:</span>
+        <div class="config-options" id="config-mode">
+          <button class="config-btn active" data-mode="time">time</button>
+          <button class="config-btn" data-mode="words">words</button>
+          <button class="config-btn" data-mode="custom">custom</button>
+        </div>
+      </div>
+
+      <!-- Mode Adjustments (Time/Word limits) -->
+      <div class="config-group" id="config-sub-options">
+        <span class="config-label" id="config-sub-label">time:</span>
+        <div class="config-options" id="config-sub-values">
+          <button class="config-btn" data-val="15">15</button>
+          <button class="config-btn active" data-val="30">30</button>
+          <button class="config-btn" data-val="60">60</button>
+          <button class="config-btn" data-val="120">120</button>
+        </div>
+      </div>
+
+      <!-- Words Vocabularies Selection -->
+      <div class="config-group" id="config-vocab-group">
+        <span class="config-label">vocab:</span>
+        <div class="config-options" id="config-vocab">
+          <button class="config-btn active" data-vocab="standard">standard</button>
+          <button class="config-btn" data-vocab="code">code</button>
+          <button class="config-btn" data-vocab="complex">complex</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Typing Panel -->
+    <main class="test-panel" id="test-panel">
+      <!-- Hidden Input for Native Keyboard Integration -->
+      <input type="text" class="hidden-input" id="typing-input" autocomplete="off" autocapitalize="off" spellcheck="false" focus>
+
+      <!-- Live metrics -->
+      <div class="live-stats">
+        <div class="time-indicator" id="live-timer">30</div>
+        
+        <div style="display: flex; gap: 1rem;">
+          <div class="stat-pill" id="live-wpm-pill" style="visibility: hidden;">
+            <span class="value" id="live-wpm">0</span>
+            <span class="unit">wpm</span>
+          </div>
+          <div class="stat-pill" id="live-acc-pill" style="visibility: hidden;">
+            <span class="value" id="live-acc">100</span>
+            <span class="unit">% acc</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing Area -->
+      <div class="words-container" id="words-container">
+        <div class="caret blink" id="caret"></div>
+        <div class="words-wrapper" id="words-wrapper">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </div>
+
+      <!-- Focus blur dialog -->
+      <div class="focus-overlay" id="focus-overlay">
+        <i data-lucide="mouse-pointer-click" style="width: 40px; height: 40px; color: var(--accent);"></i>
+        <div class="focus-message">Click or press any key to focus typing area</div>
+      </div>
+
+      <!-- Help hint -->
+      <div class="restart-hint">
+        <i data-lucide="rotate-ccw" style="width: 14px; height: 14px;"></i>
+        <span>Press <span class="key-badge">Esc</span> or <span class="key-badge">Tab + Enter</span> to restart test</span>
+      </div>
+    </main>
+
+    <!-- Analytics & Results Panel -->
+    <section class="results-panel" id="results-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-size: 1.75rem; font-weight: 600; color: var(--accent);">test results</h2>
+        <button class="btn btn-secondary" id="btn-results-restart" style="display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i> Restart
+        </button>
+      </div>
+
+      <!-- Grid of primary metrics -->
+      <div class="results-grid">
+        <div class="result-card highlight">
+          <div class="result-label">wpm</div>
+          <div class="result-value large" id="result-wpm">0</div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">accuracy</div>
+          <div class="result-value" id="result-acc">100%</div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">raw wpm</div>
+          <div class="result-value" id="result-raw">0</div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">errors</div>
+          <div class="result-value" id="result-errors" style="color: var(--text-incorrect);">0</div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">time</div>
+          <div class="result-value" id="result-time">0s</div>
+        </div>
+      </div>
+
+      <!-- Chart area -->
+      <div class="chart-container">
+        <canvas id="results-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>Built with precision &bull; <span style="color: var(--accent);">FlashType</span> &copy; 2026</p>
+    </footer>
+  </div>
+
+  <!-- Dialog Backdrop -->
+  <div class="dialog-overlay" id="dialog-overlay"></div>
+
+  <!-- Custom Text Dialog Modal -->
+  <div class="custom-text-dialog" id="custom-text-dialog">
+    <h3 style="font-size: 1.25rem; font-weight: 600;">Custom Text Typing Test</h3>
+    <p style="font-size: 0.85rem; color: var(--text-muted);">Paste the text you want to use for your typing speed test. The words will be loaded directly.</p>
+    <textarea class="custom-textarea" id="custom-text-input" placeholder="Type or paste your custom text here..."></textarea>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" id="btn-custom-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-custom-start">Start Test</button>
+    </div>
+  </div>
+
+  <!-- Theme Selection Drawer Modal -->
+  <div class="custom-text-dialog" id="theme-dialog">
+    <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Select Active Theme</h3>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem;" id="theme-options-list">
+      <!-- Generated in app.js -->
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-secondary" id="btn-theme-close" style="width: 100%;">Close</button>
+    </div>
+  </div>
+
+  <!-- History / Scoreboard Sidebar -->
+  <div class="sidebar" id="history-sidebar">
+    <div class="sidebar-header">
+      <h3 style="font-size: 1.5rem; font-weight: 600;">Typing History</h3>
+      <button class="sidebar-close" id="btn-history-close">&times;</button>
+    </div>
+    
+    <!-- Average Summary Stats -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;" id="history-summary">
+      <div class="result-card" style="padding: 0.75rem;">
+        <div class="result-label" style="font-size: 0.7rem;">avg wpm</div>
+        <div class="result-value" id="history-avg-wpm" style="font-size: 1.4rem;">0</div>
+      </div>
+      <div class="result-card" style="padding: 0.75rem;">
+        <div class="result-label" style="font-size: 0.7rem;">avg accuracy</div>
+        <div class="result-value" id="history-avg-acc" style="font-size: 1.4rem;">0%</div>
+      </div>
+    </div>
+
+    <!-- History List -->
+    <div class="history-list" id="history-list">
+      <!-- Filled in app.js -->
+    </div>
+
+    <button class="btn btn-secondary" id="btn-clear-history" style="margin-top: 1.5rem; border-color: rgba(202, 71, 84, 0.4); color: var(--text-incorrect); width: 100%;">
+      Clear History
+    </button>
+  </div>
+
+  <!-- Vocabulary scripts -->
+  <script src="words.js"></script>
+  <!-- Application scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
